@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وتين يا هلا شات - انضم إلى أفضل عشيرة</title>
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #333;
+            --accent-color: #FFA500;
+            --light-color: #FFF8DC;
+            --dark-color: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1920x1080') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .feature-card p {
+            color: #666;
+        }
+        
+        /* IDs Section */
+        .ids-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .ids-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .id-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .id-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .id-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: rgba(255, 215, 0, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .id-description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Download Section */
+        .download {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            text-align: center;
+            color: var(--dark-color);
+        }
+        
+        .download h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .download p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #000;
+            transform: translateY(-3px);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .owner-id {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">وتين <span>يا هلا شات</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#ids">الأرقام التعريفية</a></li>
+                        <li><a href="#download">تحميل التطبيق</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>انضم إلى أفضل عشيرة في يا هلا شات</h1>
+            <p>اكتشف عالمًا من التواصل المميز والربح الشهري مع عشيرة وتين. انضم إلينا الآن وكن جزءًا من أفضل مجتمع في تطبيق يا هلا شات.</p>
+            <a href="#download" class="cta-button">انضم إلينا الآن</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تنضم إلى وتين؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👑</div>
+                    <h3>أفضل عشيرة</h3>
+                    <p>وتين هي العشيرة الأفضل والأكثر نشاطًا في تطبيق يا هلا شات، نضمن لك تجربة فريدة ومميزة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>أرباح شهرية</h3>
+                    <p>انضم إلى وكالتنا وابدأ في تحقيق أرباح شهرية من خلال مشاركتك ونشاطك في التطبيق.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>مجتمع نشط</h3>
+                    <p>كن جزءًا من مجتمع نشط ومترابط، حيث تتعرف على أصدقاء جدد وتشارك في فعاليات ممتعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IDs Section -->
+    <section class="ids-section" id="ids">
+        <div class="container">
+            <h2 class="section-title">الأرقام التعريفية</h2>
+            <div class="ids-container">
+                <div class="id-card">
+                    <h3>معرف العشيرة</h3>
+                    <div class="id-number">F16</div>
+                    <p class="id-description">أدخل هذا المعرف للانضمام إلى عشيرة وتين، أفضل عشيرة في يا هلا شات.</p>
+                </div>
+                <div class="id-card">
+                    <h3>معرف الوكالة</h3>
+                    <div class="id-number">10668</div>
+                    <p class="id-description">انضم إلى هذه الوكالة لتحقيق أرباح شهرية من خلال نشاطك في التطبيق.</p>
+                </div>
+                <div class="id-card">
+                    <h3>معرف المالك</h3>
+                    <div class="id-number">41111140</div>
+                    <p class="id-description">لا تتردد في التواصل مع مالك الموقع لأي استفسار أو مساعدة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container">
+            <h2>حمّل التطبيق الآن وانضم إلينا</h2>
+            <p>لا تففر فرصة الانضمام إلى أفضل عشيرة في يا هلا شات. حمّل التطبيق الآن وابدأ رحلتك معنا.</p>
+            <div class="download-buttons">
+                <a href="#" class="download-btn">تحميل من متجر جوجل</a>
+                <a href="#" class="download-btn">تحميل من متجر أبل</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h2 class="section-title">للتواصل والاستفسار</h2>
+                <p>نحن هنا لمساعدتك في أي وقت. لا تتردد في التواصل معنا لأي استفسار حول الانضمام إلى العشيرة أو الوكالة.</p>
+                <div class="owner-id">معرف المالك: 41111140</div>
+                <p>متاحون لمساعدتك في أي وقت ومن خلال أي وسيلة اتصال متاحة في التطبيق.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">وتين يا هلا شات</div>
+                <p>انضم إلى أفضل عشيرة في تطبيق يا هلا شات وابدأ رحلتك نحو التواصل المميز والربح الشهري.</p>
+                <div class="copyright">
+                    &copy; 2025 وتين يا هلا شات. جميع الحقوق محفوظة.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
